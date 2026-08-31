@@ -117,6 +117,18 @@ describe('typescript-plugin compiler resolution', () => {
 			);
 		});
 
+		it('prefers the first-party Solid Volar entry when the package provides it', () => {
+			const workspace = create_fixture_workspace('solid-only');
+			const compiler_dir = path.join(workspace, 'node_modules', '@tsrx', 'solid', 'src');
+			const native_entry = path.join(compiler_dir, 'native-volar-entry.js');
+			fs.writeFileSync(native_entry, 'module.exports = {};');
+			const file_name = path.join(workspace, 'src', 'App.tsrx');
+
+			expect(find_workspace_compiler_entry_for_file(file_name, fs.existsSync, new Map())).toBe(
+				native_entry,
+			);
+		});
+
 		it('selects the preact compiler in a preact-only project', () => {
 			const workspace = create_fixture_workspace('preact-only');
 			const file_name = path.join(workspace, 'src', 'App.tsrx');

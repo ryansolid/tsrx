@@ -61,6 +61,10 @@ export const COMPILER_CANDIDATES = [
 		['node_modules', '@tsrx', 'solid'],
 		['.tsrx'],
 		['@tsrx/solid', '@tsrx/vite-plugin-solid'],
+		[
+			['src', 'native-volar-entry.js'],
+			['src', 'index.js'],
+		],
 	],
 	[
 		'@tsrx/preact',

@@ -44,6 +44,11 @@ Compiler declarations follow the active TypeScript project's `extends` graph. If
 no compiler is declared, the plugin detects installed target packages and uses the
 nearest `package.json` to resolve ambiguity.
 
+For Solid projects, the plugin prefers `@tsrx/solid`'s dedicated editor entry.
+That entry consumes `@solidjs/compiler`'s compiler-owned typecheck projection and
+exact mappings when the installed native compiler supports them, while retaining
+the established projection for incomplete snapshots and older compiler releases.
+
 The language server, tsserver plugin, and `tsrx-tsc` share the same compiler
 selection behavior. See the [TSRX documentation](https://tsrx.dev/) for target
 setup and authoring guidance.
