@@ -119,6 +119,32 @@ describe('@tsrx/solid native Volar adapter', () => {
 		expect(result.sourceAst.type).toBe('Program');
 	});
 
+	it('uses recovered compiler-owned TSX while retaining editor parse diagnostics', () => {
+		const source = 'export function App() @{';
+		const generated = 'export function App() {\nreturn null;\n}';
+		const result = compile_to_volar_mappings_with_projector(
+			source,
+			'App.tsrx',
+			{ loose: true },
+			() => ({
+				code: generated,
+				mappings: [
+					{
+						sourceStart: source.indexOf('App'),
+						generatedStart: generated.indexOf('App'),
+						sourceLength: 3,
+						generatedLength: 3,
+					},
+				],
+				embeddedRegions: [],
+			}),
+		);
+
+		expect(result.code).toBe(generated);
+		expect(result.errors.length).toBeGreaterThan(0);
+		expect(result.sourceAst.type).toBe('Program');
+	});
+
 	it('retains the established projection when native compilation fails', () => {
 		const source = `export function App() @{
 			<div>{'hello'}</div>
